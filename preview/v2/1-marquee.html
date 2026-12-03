@@ -1,0 +1,114 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marquee Portrait</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Inspired by dennissnellenberg.com: full-bleed portrait hero, giant moving name, round magnetic buttons, dark curved sections */
+:root{--tone:#8f959a;--ink:#1c1d20;--paper:#ffffff;--soft:#6d7178;--line:#e4e5e7;--acc:#c8102e;--dark:#141517}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:18px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.hero{position:relative;height:100vh;min-height:640px;max-height:980px;background:var(--tone);overflow:hidden;color:#fff}
+.hero img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:96%;width:auto;max-width:none;object-fit:cover;
+ -webkit-mask-image:linear-gradient(to right,transparent 0,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 18%,#000 82%,transparent 100%);filter:saturate(.9)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#00000055,transparent 45%)}
+.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:28px 40px;z-index:3;font-size:16px}
+.top nav{display:flex;gap:34px}
+.top a{position:relative}.top nav a:after{content:"";position:absolute;left:50%;bottom:-8px;width:5px;height:5px;border-radius:50%;background:#fff;transform:translateX(-50%) scale(0);transition:.25s}
+.top nav a:hover:after{transform:translateX(-50%) scale(1)}
+.loc{position:absolute;left:0;top:42%;z-index:3;display:flex;align-items:center;gap:22px;background:var(--dark);border-radius:0 999px 999px 0;padding:18px 18px 18px 40px;font-size:15px;line-height:1.3}
+.loc i{width:62px;height:62px;border-radius:50%;background:#999d9e;display:grid;place-items:center;font-style:normal;font-size:26px;animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.role{position:absolute;right:8%;top:38%;z-index:3;font-size:clamp(20px,2vw,28px);line-height:1.35;font-weight:400}
+.role span{display:block;font-size:22px;margin-bottom:26px}
+.mq{position:absolute;bottom:4%;left:0;z-index:2;white-space:nowrap;font-size:clamp(90px,15vw,230px);font-weight:400;letter-spacing:-.03em;line-height:1;animation:mq 22s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+.w{max-width:1280px;margin:0 auto;padding:0 40px}
+.intro{display:grid;grid-template-columns:1.6fr 1fr;gap:60px;padding:150px 0 120px;position:relative}
+.intro h2{font-size:clamp(28px,3.1vw,42px);font-weight:400;line-height:1.3;letter-spacing:-.01em}
+.intro p{color:var(--soft);font-size:17px;padding-top:12px}
+.circle{width:190px;height:190px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:17px;transition:transform .3s cubic-bezier(.2,.8,.2,1),background .3s;cursor:pointer}
+.circle:hover{background:var(--acc);transform:scale(1.06)}
+.intro .circle{position:absolute;right:6%;bottom:-40px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:40px}
+.stats div{padding:30px 0 0}
+.stats b{display:block;font-size:clamp(40px,4.4vw,64px);font-weight:300;letter-spacing:-.04em;line-height:1}
+.stats span{font-size:14px;color:var(--soft)}
+.lab{font-size:13px;color:var(--soft);text-transform:uppercase;letter-spacing:.08em;margin-bottom:26px}
+.list{padding:120px 0 60px}
+.row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;padding:46px 30px;border-top:1px solid var(--line);transition:padding .35s,opacity .3s;position:relative}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row h3{font-size:clamp(34px,5.4vw,84px);font-weight:400;letter-spacing:-.035em;line-height:1}
+.row p{font-size:15px;color:var(--soft);text-align:right;max-width:300px}
+.list:hover .row{opacity:.35}.list .row:hover{opacity:1;padding:46px 0 46px 60px}
+.row .pv{position:absolute;right:28%;top:50%;transform:translateY(-50%) scale(.6);opacity:0;transition:.35s;width:300px;padding:22px;border-radius:6px;color:#fff;pointer-events:none;font-size:14px;z-index:2}
+.row:hover .pv{opacity:1;transform:translateY(-50%) scale(1)}
+.pv b{display:block;font-size:20px;font-weight:500;margin-bottom:8px}
+.pv ul{list-style:none}.pv li:before{content:"✓  "}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
+.tools span{border:1px solid var(--line);border-radius:999px;padding:12px 22px;font-size:15px;transition:.25s}
+.tools span:hover{background:var(--ink);color:#fff}
+.dark{background:var(--dark);color:#fff;border-radius:0 0 50% 50%/0 0 90px 90px;padding:120px 0 160px;margin-top:80px}
+.dark .lab{color:#8a8d93}
+.job{display:grid;grid-template-columns:240px 1fr 160px;gap:40px;padding:36px 0;border-top:1px solid #2c2e32}
+.job .d{color:#8a8d93;font-size:15px}
+.job .d em{display:inline-block;margin-top:8px;font-style:normal;font-size:12px;background:#ffffff14;padding:4px 10px;border-radius:999px;color:#fff}
+.job h3{font-size:28px;font-weight:400;letter-spacing:-.02em}
+.job .c{color:#8a8d93;font-size:15px;margin:4px 0 12px}
+.job p{color:#b9bcc2;font-size:16px}
+.job .k{text-align:right}.job .k b{font-size:44px;font-weight:300;letter-spacing:-.04em;display:block;line-height:1}.job .k span{font-size:13px;color:#8a8d93}
+.edu{padding:140px 0 40px;display:grid;grid-template-columns:1fr 1fr;gap:70px}
+.ed{display:flex;align-items:baseline;gap:24px;padding:28px 0;border-top:1px solid var(--line)}
+.ed b{font-size:64px;font-weight:300;letter-spacing:-.04em;line-height:1;min-width:150px}
+.ed p{font-size:15px;color:var(--soft)}.ed strong{display:block;color:var(--ink);font-weight:500;font-size:17px}
+.ce{display:flex;justify-content:space-between;gap:16px;padding:20px 0;border-top:1px solid var(--line);font-size:17px}
+.ce small{display:block;color:var(--soft);font-size:14px}.ce time{font-size:14px;color:var(--soft);text-align:right;white-space:nowrap}.ce a{color:var(--acc)}
+footer{background:var(--dark);color:#fff;margin-top:120px;padding:130px 0 40px}
+.lw{display:flex;align-items:center;gap:26px;font-size:clamp(48px,8vw,120px);font-weight:400;letter-spacing:-.04em;line-height:1}
+.lw img{width:clamp(70px,8vw,110px);height:clamp(70px,8vw,110px);border-radius:50%;object-fit:cover}
+.fl{position:relative;border-bottom:1px solid #2c2e32;padding-bottom:110px;margin-bottom:50px}
+.fl .circle{position:absolute;right:10%;bottom:-95px;background:var(--acc);width:180px;height:180px}
+.fl .circle:hover{background:#e01f3d}
+.pills{display:flex;gap:14px;flex-wrap:wrap;margin:50px 0 80px}
+.pills a{border:1px solid #3a3c41;border-radius:999px;padding:22px 34px;font-size:18px;transition:.25s}
+.pills a:hover{background:#fff;color:var(--ink)}
+.fb{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;font-size:15px}
+.fb small{display:block;color:#6d7076;font-size:11px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px}
+.fb .s{display:flex;gap:26px;flex-wrap:wrap}
+@media(max-width:860px){
+ .w{padding:0 20px}.top{padding:22px 20px}.top nav{gap:18px;font-size:14px}
+ .hero{height:86vh;min-height:560px}.hero img{height:88%}
+ .loc{top:auto;bottom:34%;padding:12px 12px 12px 20px;font-size:13px}.loc i{width:44px;height:44px;font-size:20px}
+ .role,.top>a{display:none}.top{justify-content:flex-end}
+ .intro,.edu{grid-template-columns:1fr;gap:28px}.intro{padding:90px 0 120px}.intro .circle{right:20px;bottom:-30px;width:140px;height:140px}
+ .stats{grid-template-columns:1fr 1fr;gap:10px 0}
+ .row{padding:30px 0;grid-template-columns:1fr}.row p{text-align:left}.row .pv{display:none}.list:hover .row{opacity:1}.list .row:hover{padding:30px 0}
+ .job{grid-template-columns:1fr;gap:10px}.job .k{text-align:left}
+ .dark{border-radius:0 0 40px 40px}.fl .circle{width:130px;height:130px;right:20px;bottom:-65px}
+ .pills a{padding:16px 24px;font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.mq,.loc i{animation:none}}
+</style></head><body><div id="app"></div>
+<script src="../data.js"></script>
+<script>
+const col=["#1d2f6f","#0f766e","#b45309","#3f3f46","#9d174d","#1e40af"];
+const N=`${D.name} — `;
+app.innerHTML=`
+<header class="hero"><div class="top"><a href="#">© Built by Tanmoy</a><nav><a href="#">Services</a><a href="#">Work</a><a href="#">About</a><a href="#">Contact</a></nav></div>
+<img src="../about.jpg" alt="${D.name}">
+<div class="loc">Located in<br>Chattogram,<br>Bangladesh<i>🌐</i></div>
+<div class="role"><span>↘</span>Business Automation<br>& Finance Compliance</div>
+<div class="mq">${N.repeat(4)}</div></header>
+<div class="w"><section class="intro"><h2>You run the business. I automate the rest. I set up CRM systems, workflows and calling tools for teams in the US, Canada and 7+ other countries, so they stop doing the same tasks by hand.</h2>
+<p>${D.quote} My career started in finance, so every workflow I build has numbers that add up.</p><a class="circle" href="#">About me</a></section>
+<div class="stats">${D.stats.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("")}</div>
+<section class="list"><div class="lab">What I do</div>
+${D.services.map((s,i)=>`<div class="row"><h3>${s.t}</h3><p>${s.tags.join(" · ")}</p><div class="pv" style="background:${col[i]}"><b>${s.t}</b>${s.d}<ul style="margin-top:10px">${s.pts.map(p=>`<li>${p}</li>`).join("")}</ul></div></div>`).join("")}
+<div class="tools">${D.tools.map(t=>`<span>${t}</span>`).join("")}</div></section></div>
+<section class="dark"><div class="w"><div class="lab">Experience</div>
+${D.jobs.map(j=>`<div class="job"><div class="d">${j.p}${j.cur?"<br><em>Current</em>":""}</div><div><h3>${j.r}</h3><div class="c"><a href="${j.url}">${j.c}</a> · ${j.loc}</div><p>${j.d}</p></div><div class="k"><b>${j.k[0]}</b><span>${j.k[1]}</span></div></div>`).join("")}</div></section>
+<div class="w"><section class="edu"><div><div class="lab">Education</div>${D.edu.map(e=>`<div class="ed"><b>${e.a}</b><p><strong>${e.f}</strong>Major: ${e.m} · ${e.s} · ${e.y}</p></div>`).join("")}</div>
+<div><div class="lab">Certifications</div>${D.certs.map(c=>`<div class="ce"><div>${c.t}<small>${c.o}</small></div><time>${c.d}${c.url?`<br><a href="${c.url}">Show credential ↗</a>`:""}</time></div>`).join("")}</div></section></div>
+<footer><div class="w"><div class="fl"><div class="lw"><img src="../photo.jpg" alt="">Let's work</div><div class="lw">together</div><a class="circle" href="#">Get in touch</a></div>
+<div class="pills"><a href="mailto:${D.email}">${D.email}</a><a href="${D.tel}">${D.phone}</a></div>
+<div class="fb"><div><small>Version</small>2026 © Edition</div><div><small>Local time</small>Chattogram, GMT+6</div><div><small>Socials</small><div class="s">${D.links.slice(0,5).map(l=>`<a href="${l[1]}">${l[0]}</a>`).join("")}</div></div></div></div></footer>`;
+</script></body></html>

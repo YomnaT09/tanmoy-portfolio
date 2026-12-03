@@ -1,0 +1,126 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conversation</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Inspired by olaolu.dev (text-first intro, one highlighted phrase) + robin-noguier.com (dark, big serif name, speech-bubble line).
+   The whole page reads as a chat between a client and Tanmoy. */
+:root{--bg:#111214;--panel:#1a1b1f;--panel2:#222329;--ink:#f1efe9;--soft:#9a9ca4;--line:#2a2b31;--acc:#9fb8dc;--acc2:#e7c27d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+.w{max-width:980px;margin:0 auto;padding:0 28px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:28px 0}
+.top .me{display:flex;gap:12px;align-items:center;font-weight:600}
+.top .me img{width:38px;height:38px;border-radius:50%;object-fit:cover}
+.top .me small{display:block;font-weight:400;color:#5fd38d;font-size:12px}
+.top nav{display:flex;gap:22px;font-size:14px;color:var(--soft)}
+.top nav a:hover{color:var(--ink)}
+.name{font-family:"Instrument Serif",serif;font-size:clamp(64px,12vw,168px);line-height:.9;letter-spacing:-.02em;margin-top:70px;
+ color:transparent;-webkit-text-stroke:1.2px var(--acc);background:linear-gradient(var(--acc),var(--acc)) 0 100%/0% 100% no-repeat;-webkit-background-clip:text;background-clip:text;animation:fill 2.4s .3s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes fill{to{background-size:100% 100%}}
+.role{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin-top:18px}
+.hi{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-top:80px}
+.lead{font-size:clamp(26px,3.4vw,40px);line-height:1.3;margin-top:16px;letter-spacing:-.01em}
+.lead em{font-style:normal;color:var(--acc)}
+.body{color:var(--soft);margin-top:26px;max-width:720px}
+.body p+p{margin-top:16px}
+.body b{color:var(--ink);font-weight:500}
+.bub{display:inline-block;background:var(--panel2);border-radius:22px 22px 22px 6px;padding:16px 22px;font-style:italic;margin-top:40px;font-size:16px;max-width:460px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:60px}
+.stats div{background:var(--bg);padding:24px}
+.stats b{font-family:"Instrument Serif",serif;font-size:52px;font-weight:400;line-height:1;display:block}
+.stats span{font-size:13px;color:var(--soft)}
+.chat{padding-top:120px}
+.q{display:flex;justify-content:flex-end;gap:12px;align-items:flex-end;margin-bottom:30px}
+.q .b{background:var(--acc);color:#0e1520;border-radius:22px 22px 6px 22px;padding:14px 20px;font-weight:500;max-width:520px}
+.q .av{width:34px;height:34px;border-radius:50%;background:var(--panel2);display:grid;place-items:center;font-size:12px;color:var(--soft);flex:none}
+.a{display:flex;gap:12px;align-items:flex-start}
+.a>img{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none;margin-top:4px}
+.a .ct{flex:1;min-width:0}
+.a h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(36px,5vw,58px);line-height:1;letter-spacing:-.01em;margin-bottom:24px}
+.a h2 em{color:var(--acc)}
+.typing{display:inline-flex;gap:4px;padding:10px 14px;background:var(--panel2);border-radius:16px;margin-bottom:14px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--soft);animation:t 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes t{50%{opacity:.2;transform:translateY(-2px)}}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;transition:.25s}
+.card:hover{border-color:var(--acc);transform:translateY(-2px)}
+.card h3{font-size:19px;font-weight:600;display:flex;justify-content:space-between;gap:10px}
+.card h3 span{font-size:11px;font-weight:600;color:#0e1520;background:var(--acc2);padding:3px 9px;border-radius:999px;align-self:center;white-space:nowrap}
+.card p{color:var(--soft);font-size:15px;margin-top:6px}
+.tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tg span{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--panel2);color:var(--soft)}
+.tools{margin-top:18px;color:var(--soft);font-size:15px}
+.tools b{color:var(--ink);font-weight:500}
+.jobs{border-left:1px solid var(--line);margin-left:4px}
+.job{padding:0 0 30px 26px;position:relative}
+.job:before{content:"";position:absolute;left:-5px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--soft)}
+.job.cur:before{background:#5fd38d;box-shadow:0 0 0 4px #5fd38d22}
+.job .p{font-size:13px;color:var(--soft)}
+.job h3{font-size:20px;font-weight:600;margin-top:2px}
+.job .c{font-size:15px;color:var(--acc)}
+.job .c span{color:var(--soft)}
+.job p{color:var(--soft);font-size:15px;margin-top:8px;max-width:680px}
+.job .k{display:inline-block;margin-top:10px;font-size:13px;background:var(--panel2);border-radius:999px;padding:4px 12px}
+.job .k b{font-family:"Instrument Serif",serif;font-size:18px;font-weight:400;color:var(--acc2);margin-right:4px}
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.edu .card b{font-family:"Instrument Serif",serif;font-weight:400;font-size:56px;line-height:1;display:block}
+.edu .card p{margin-top:8px}.edu .card strong{display:block;color:var(--ink);font-weight:500}
+.certs{margin-top:12px}
+.ce{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.ce:first-child{border:0}.ce small{display:block;color:var(--soft);font-size:14px}
+.ce time{color:var(--soft);font-size:13px;text-align:right;white-space:nowrap}.ce a{color:var(--acc)}
+.end{padding:120px 0 60px}
+.end h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(48px,8vw,104px);line-height:.95;letter-spacing:-.01em}
+.end h2 em{color:var(--acc)}
+.end .g{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;margin-top:40px}
+.end p{color:var(--soft)}
+.ph{display:block;font-family:"Instrument Serif",serif;font-size:32px;margin:20px 0}
+.ln{display:flex;flex-wrap:wrap;gap:8px}
+.ln a{background:var(--panel2);border-radius:999px;padding:9px 16px;font-size:14px}.ln a:hover{background:var(--acc);color:#0e1520}
+form{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px}
+form label{display:block;font-size:13px;color:var(--soft);margin-bottom:12px}
+form input,form select,form textarea{display:block;width:100%;margin-top:6px;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:15px Inter;padding:12px 14px;outline:none}
+form input:focus,form textarea:focus{border-color:var(--acc)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form button{background:var(--acc);color:#0e1520;border:0;padding:13px 22px;border-radius:999px;font:600 15px Inter;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:24px 0;font-size:13px;color:var(--soft)}
+footer .w{display:flex;justify-content:space-between}
+@media(max-width:760px){
+ .w{padding:0 18px}.top nav{display:none}.name{margin-top:40px}.hi{margin-top:50px}
+ .stats{grid-template-columns:1fr 1fr}.svc,.edu,.end .g{grid-template-columns:1fr}.chat{padding-top:80px}
+ .a>img{display:none}footer .w{flex-direction:column;gap:6px}
+}
+@media(prefers-reduced-motion:reduce){.name{animation:none;background-size:100% 100%}.typing i{animation:none}}
+</style></head><body><div id="app"></div>
+<script src="../data.js"></script>
+<script>
+const Q=(t)=>`<div class="q"><div class="b">${t}</div><div class="av">You</div></div>`;
+const A=(h,inner)=>`<div class="a"><img src="../photo.jpg" alt=""><div class="ct"><h2>${h}</h2>${inner}</div></div>`;
+app.innerHTML=`<div class="w">
+<div class="top"><div class="me"><img src="../photo.jpg" alt=""><div>Tanmoy<small>● Online · replies fast</small></div></div><nav><a href="#">Services</a><a href="#">Experience</a><a href="#">Education</a><a href="#">Contact</a><a href="#">EN / বাং</a></nav></div>
+<h1 class="name">Tanmoy Chowdhury</h1><div class="role">Business Automation Expert · Finance Compliance</div>
+<div class="hi">Hey, I'm Tanmoy</div>
+<p class="lead">A business automation expert who builds <em>CRMs, workflows and calling systems that run on their own</em>, with numbers that always add up.</p>
+<div class="body"><p>I set up systems for teams in the <b>US, Canada and 7+ other countries</b>, so they stop doing the same tasks by hand.</p><p>${D.about}</p></div>
+<div class="bub">“${D.quote}”</div>
+<div class="stats">${D.stats.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("")}</div>
+
+<section class="chat">${Q("So what can you actually do for my business?")}
+${A("Six things, <em>mostly automation</em>.",`<div class="typing"><i></i><i></i><i></i></div><div class="svc">${D.services.map(s=>`<div class="card"><h3>${s.t}${s.top?"<span>Most requested</span>":""}</h3><p>${s.d}</p><div class="tg">${s.tags.map(t=>`<span>${t}</span>`).join("")}</div></div>`).join("")}</div>
+<p class="tools">Tools I use every day: ${D.tools.map(t=>`<b>${t}</b>`).join(", ")}.</p>`)}</section>
+
+<section class="chat">${Q("Where have you done this before?")}
+${A("Here's <em>where I've worked</em>.",`<div class="jobs">${D.jobs.map(j=>`<div class="job ${j.cur?"cur":""}"><div class="p">${j.p}${j.cur?" · Current":""}</div><h3>${j.r}</h3><div class="c"><a href="${j.url}">${j.c}</a> <span>· ${j.loc}</span></div><p>${j.d}</p><span class="k"><b>${j.k[0]}</b>${j.k[1]}</span></div>`).join("")}</div>`)}</section>
+
+<section class="chat">${Q("And your background?")}
+${A("Business school, then <em>always learning</em>.",`<div class="edu">${D.edu.map(e=>`<div class="card"><b>${e.a}</b><p><strong>${e.f}</strong>Major: ${e.m} · ${e.s} · ${e.y}</p></div>`).join("")}</div>
+<div class="card certs">${D.certs.map(c=>`<div class="ce"><div>${c.t}<small>${c.o}</small></div><time>${c.d}${c.url?`<br><a href="${c.url}">Show credential ↗</a>`:""}</time></div>`).join("")}</div>`)}</section>
+
+<section class="end">${Q("Okay, I'm interested.")}
+<h2>Then let's <em>talk</em>.</h2>
+<div class="g"><div><p>Tell me about your business and the tasks that take up your time. I'll show you what can be automated.</p><a class="ph" href="${D.tel}">${D.phone}</a><div class="ln">${D.links.map(l=>`<a href="${l[1]}">${l[0]}</a>`).join("")}</div></div>${form()}</div></section></div>
+<footer><div class="w"><span>© ${D.name}</span><span>Chattogram, Bangladesh · GMT+6</span></div></footer>`;
+</script></body></html>

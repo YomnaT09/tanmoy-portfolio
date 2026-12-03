@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tanmoy Site Directions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: slim chooser bar on top, the chosen design runs full-width in a framed live preview below */
+:root{--bg:#eef0f4;--card:#ffffff;--fg:#121626;--soft:#5d6477;--line:#d9dde6;--acc:#2643a8;--accbg:#e7ecfb;
+ --disp:"Space Grotesk",system-ui,sans-serif;--body:"Hind Siliguri",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1018;--card:#161b27;--fg:#e9ecf3;--soft:#9aa2b6;--line:#272e3e;--acc:#8fa8ff;--accbg:#1c2540;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1018;--card:#161b27;--fg:#e9ecf3;--soft:#9aa2b6;--line:#272e3e;--acc:#8fa8ff;--accbg:#1c2540;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 var(--body);margin:0}
+.wrap{max-width:1320px;margin:0 auto;padding-block:28px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-family:var(--disp);font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em;margin:0;text-wrap:balance}
+.lead{color:var(--soft);margin:6px 0 22px;max-width:760px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.opt{all:unset;cursor:pointer;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.opt:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.opt[aria-pressed="true"]{border-color:var(--acc);background:var(--accbg)}
+.opt .top{display:flex;align-items:center;gap:10px}
+.sw{display:flex}.sw i{width:16px;height:16px;border-radius:50%;margin-right:-5px;border:2px solid var(--card)}
+.opt b{font-family:var(--disp);font-size:17px}
+.opt .k{font-size:12px;font-weight:700;color:var(--acc);letter-spacing:.06em}
+.opt p{margin:0;font-size:14px;color:var(--soft);line-height:1.45}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0 10px;flex-wrap:wrap}
+.bar .why{font-size:15px;min-width:0;flex:1}
+.bar .why b{font-family:var(--disp)}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{all:unset;cursor:pointer;padding:7px 14px;border-radius:9px;font-size:14px;font-weight:600;color:var(--soft)}
+.seg button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.seg button:focus-visible{outline:2px solid var(--acc)}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px;display:flex;justify-content:center}
+iframe{border:0;border-radius:12px;width:100%;height:78vh;min-height:560px;background:#fff;transition:width .3s}
+.stage.m iframe{width:390px;max-width:100%}
+.ref{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-bottom:12px}.ref .rl{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);align-self:center}.ref a{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;color:var(--soft);flex:1;min-width:240px;text-decoration:none}.ref a b{display:block;color:var(--acc);font-family:var(--disp)}.ref a:hover{border-color:var(--acc)}
+.open{font-size:14px;color:var(--acc);font-weight:600}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+@media(max-width:900px){.opts{grid-template-columns:1fr 1fr}.seg{display:none}iframe{height:72vh}}
+@media(max-width:480px){.opts{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){iframe{transition:none}}
+</style>
+</head><body>
+<div class="wrap">
+<h1>World er top portfolio theke notun 3 ta design</h1>
+<p class="lead">Ei 3 ta design award-winning ar onek famous personal portfolio site theke idea niye banano. Prottek design er pase oi reference site er link ache, nije giye dekhte parben. Shob design e apnar asol content ache. Upore theke ekta bechhe nin, niche live preview.</p>
+<div class="opts" id="opts"></div>
+<div class="bar"><div class="why" id="why"></div>
+<div class="seg"><button id="bd" aria-pressed="true">Desktop</button><button id="bm" aria-pressed="false">Mobile</button></div></div>
+<div class="ref" id="ref"></div>
+<div class="stage" id="stage"><iframe id="fr" title="Design preview"></iframe></div>
+<p class="note">Ekhono live site e kichu change kora hoyni. Kon ta pochondo (ba kon duita mix) bolle pura site oi style e banano hobe, EN/বাং switch, animation ar pipeline demo shoho.</p>
+</div>
+<script>
+const O=[
+ {id:"marquee",f:"v2/1-marquee.html",n:"Marquee Portrait",k:"1 · BOLD PHOTO",c:["#8f959a","#141517","#c8102e"],
+  p:"Pura screen jure apnar chobi, niche apnar nam boro kore slide hoy. Gol 'magnetic' button, dark curve section.",
+  w:"Apnar suit er chobi ta khub strong, tai chobi tai hero. Services boro list hisebe, mouse nile preview card ashe.",
+  refs:[["Dennis Snellenberg","https://dennissnellenberg.com","Awwwards Site of the Day. Full-bleed portrait, moving name, round buttons, 'Let's work together' footer."]]},
+ {id:"two-sides",f:"v2/2-two-sides.html",n:"Two Sides",k:"2 · YOUR STORY",c:["#0f6b47","#2a5bff","#111214"],
+  p:"Ek chobi duy bhag: bame 'numbers' (finance, ledger), dane 'systems' (automation). Experience o duita track e.",
+  w:"Apnar asol USP: finance + automation duitai paren. Pura site ei duita side diye golpo bole.",
+  refs:[["Adham Dannaway","https://www.adhamdannaway.com","Classic famous portfolio. Face split in half: 'designer' on one side, '<coder>' on the other."]]},
+ {id:"conversation",f:"v2/3-conversation.html",n:"Conversation",k:"3 · DARK & CALM",c:["#111214","#9fb8dc","#e7c27d"],
+  p:"Dark, boro serif nam. Pura page ekta chat: client prosno kore, apni uttor den section diye.",
+  w:"Apni CRM, SMS, chat system banan, tai site tai ekta conversation. Text-first, shanto, premium.",
+  refs:[["Olaolu Olawuyi","https://olaolu.dev","Text-first intro: 'Hey, I'm …' then one big sentence with a highlighted phrase."],["Robin Noguier","https://robin-noguier.com","Dark page, big serif name that fills in, a speech-bubble line about himself."]]}
+];
+const opts=document.getElementById("opts"),fr=document.getElementById("fr"),why=document.getElementById("why"),ref=document.getElementById("ref");
+function pick(o){fr.src=o.f;why.innerHTML=`<b>${o.n}:</b> ${o.w} <a class="open" href="${o.f}" target="_blank" rel="noopener">Full page e kholun ↗</a>`;
+ ref.innerHTML=`<span class="rl">Reference</span>`+o.refs.map(r=>`<a href="${r[1]}" target="_blank" rel="noopener"><b>${r[0]} ↗</b><span>${r[2]}</span></a>`).join("");
+ [...opts.children].forEach((b,i)=>b.setAttribute("aria-pressed",O[i]===o));
+ if(location.hash!=="#"+o.id) history.replaceState(null,"","#"+o.id);}
+O.forEach(o=>{const b=document.createElement("button");b.className="opt";b.innerHTML=`<span class="k">${o.k}</span><span class="top"><span class="sw">${o.c.map(c=>`<i style="background:${c}"></i>`).join("")}</span><b>${o.n}</b></span><p>${o.p}</p>`;b.onclick=()=>pick(o);opts.appendChild(b)});
+const fromHash=()=>O.find(o=>"#"+o.id===location.hash)||O[0];
+pick(fromHash());addEventListener("hashchange",()=>pick(fromHash()));
+const st=document.getElementById("stage"),bd=document.getElementById("bd"),bm=document.getElementById("bm");
+bd.onclick=()=>{st.classList.remove("m");bd.setAttribute("aria-pressed",true);bm.setAttribute("aria-pressed",false)};
+bm.onclick=()=>{st.classList.add("m");bm.setAttribute("aria-pressed",true);bd.setAttribute("aria-pressed",false)};
+</script>
+</body></html>

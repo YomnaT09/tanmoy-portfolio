@@ -1,0 +1,154 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two Sides</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Inspired by adhamdannaway.com: one portrait split in two halves, each half = one skill. Here: Finance (ledger) | Automation (workflow) */
+:root{--ink:#111214;--paper:#ffffff;--soft:#61656e;--line:#e6e7ea;--fin:#0f6b47;--finbg:#f1f7f3;--aut:#2a5bff;--autbg:#f0f4ff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"IBM Plex Mono",monospace}
+header.nav{background:var(--ink);color:#fff;position:sticky;top:0;z-index:10}
+header.nav .w{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.logo i{width:40px;height:40px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-style:normal;font-weight:900;font-size:15px;letter-spacing:-.05em}
+nav{display:flex;gap:28px;font-size:15px}
+.hire{background:#fff;color:var(--ink);padding:9px 18px;border-radius:999px;font-weight:700;font-size:14px}
+.w{max-width:1240px;margin:0 auto;padding:0 32px}
+.hero{position:relative;height:620px;overflow:hidden;border-bottom:1px solid var(--line)}
+.half{position:absolute;top:0;bottom:0;width:50%}
+.half.l{left:0;background:var(--finbg)}.half.r{right:0;background:var(--autbg)}
+.ledger{position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0 31px,#0f6b4722 31px 32px);font-family:"IBM Plex Mono";font-size:13px;color:#0f6b4788;padding:330px 30px 0;line-height:32px;opacity:.6;overflow:hidden}
+.nodes{position:absolute;inset:0;background-image:radial-gradient(#2a5bff33 1.5px,transparent 1.5px);background-size:22px 22px}
+.photo{position:absolute;left:50%;bottom:0;width:470px;height:560px;transform:translateX(-50%)}
+.photo div{position:absolute;inset:0;background:url(../about.jpg) center top/cover}
+.photo .pl{clip-path:inset(0 50% 0 0);filter:grayscale(1) contrast(1.15)}
+.photo .pl:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0 5px,#0f6b4733 5px 6px);mix-blend-mode:multiply}
+.photo .pr{clip-path:inset(0 0 0 50%)}
+.photo:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--ink);z-index:2}
+.side{position:absolute;top:150px;width:calc(50vw - 270px - max(32px,calc(50vw - 600px)));z-index:3}
+.side.l{left:max(32px,calc(50% - 600px))}.side.r{right:max(32px,calc(50% - 600px));text-align:right}
+.side h1{font-size:clamp(40px,4.4vw,64px);font-weight:900;letter-spacing:-.045em;line-height:.95}
+.side.l h1{color:var(--fin)}.side.r h1{color:var(--aut)}
+.side h1 .mono{font-weight:500;letter-spacing:-.06em;font-size:.7em}
+.side p{font-size:17px;color:var(--soft);margin-top:14px}
+.chip{position:absolute;z-index:4;background:#fff;border-radius:12px;padding:10px 14px;font-size:13px;box-shadow:0 12px 30px -10px #0003;display:flex;gap:10px;align-items:center;font-weight:500}
+.chip b{font-family:"IBM Plex Mono";font-weight:500}
+.c1{left:calc(50% - 330px);top:380px}.c2{right:calc(50% - 340px);top:330px}.c3{right:calc(50% - 300px);top:440px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--aut);box-shadow:0 0 0 4px #2a5bff22}
+.intro{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;padding:90px 0;align-items:center}
+.intro h2{font-size:clamp(30px,3.6vw,48px);font-weight:800;letter-spacing:-.035em;line-height:1.05}
+.intro h2 .f{color:var(--fin)}.intro h2 .a{color:var(--aut)}
+.intro p{color:var(--soft);font-size:18px}
+.btns{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.btn{background:var(--ink);color:#fff;padding:14px 24px;border-radius:999px;font-weight:700;font-size:15px}
+.btn.o{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.stats div{padding:26px;border-left:1px solid var(--line)}.stats div:first-child{border:0}
+.stats b{font-size:46px;font-weight:900;letter-spacing:-.05em;line-height:1;display:block}
+.stats div:nth-child(3) b{color:var(--fin)}.stats div:nth-child(4) b,.stats div:nth-child(1) b{color:var(--aut)}
+.stats span{font-size:14px;color:var(--soft)}
+.sec{padding:110px 0 0}
+.lab{font-family:"IBM Plex Mono";font-size:13px;color:var(--soft);display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.lab:before,.lab:after{content:"";flex:1;height:1px;background:var(--line)}
+.sec h2{font-size:clamp(32px,4vw,54px);font-weight:900;letter-spacing:-.045em;text-align:center;line-height:1}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:50px}
+.col{border-radius:22px;padding:34px}
+.col.f{background:var(--finbg)}.col.a{background:var(--autbg)}
+.col .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.col .hd b{font-size:24px;font-weight:800;letter-spacing:-.03em}
+.col.f .hd b{color:var(--fin)}.col.a .hd b{color:var(--aut)}
+.col .hd span{font-family:"IBM Plex Mono";font-size:12px;color:var(--soft)}
+.sv{background:#fff;border-radius:16px;padding:22px;margin-top:12px;display:grid;grid-template-columns:1fr auto;gap:6px 16px;transition:.25s}
+.sv:hover{transform:translateX(6px)}
+.sv h3{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.sv p{grid-column:1/-1;color:var(--soft);font-size:15px}
+.sv .t{font-family:"IBM Plex Mono";font-size:12px;color:var(--soft);text-align:right}
+.sv .top{font-size:11px;font-weight:700;color:#fff;background:var(--aut);padding:3px 9px;border-radius:999px;margin-left:8px;vertical-align:middle}
+.tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:30px}
+.tools span{font-family:"IBM Plex Mono";font-size:14px;padding:9px 16px;border-radius:999px;border:1px solid var(--line)}
+.track{position:relative;margin-top:50px}
+.track:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--line);transform:translateX(-50%)}
+.tj{width:calc(50% - 40px);position:relative;margin-bottom:24px;border:1px solid var(--line);border-radius:18px;padding:26px;background:#fff}
+.tj.f{margin-right:auto}.tj.a{margin-left:auto}
+.tj:after{content:"";position:absolute;top:30px;width:14px;height:14px;border-radius:50%;border:3px solid #fff}
+.tj.f:after{right:-48px;background:var(--fin)}.tj.a:after{left:-48px;background:var(--aut)}
+.tj .tg{font-family:"IBM Plex Mono";font-size:12px;display:flex;justify-content:space-between;gap:10px}
+.tj.f .tg b{color:var(--fin)}.tj.a .tg b{color:var(--aut)}
+.tj h3{font-size:22px;font-weight:800;letter-spacing:-.025em;margin:10px 0 2px}
+.tj .c{font-size:14px;color:var(--soft)}.tj .c a{font-weight:700;color:var(--ink);text-decoration:underline}
+.tj p{font-size:15px;color:var(--soft);margin-top:10px}
+.tj .k{display:flex;align-items:baseline;gap:8px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.tj .k b{font-size:30px;font-weight:900;letter-spacing:-.04em}.tj .k span{font-size:13px;color:var(--soft)}
+.legend{display:flex;justify-content:center;gap:24px;margin-top:18px;font-family:"IBM Plex Mono";font-size:13px}
+.legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:var(--fin)}
+.legend span+span:before{background:var(--aut)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:50px}
+.ed{border-radius:20px;padding:30px;background:var(--ink);color:#fff;display:flex;gap:24px;align-items:center}
+.ed+.ed{margin-top:14px;background:#f4f4f6;color:var(--ink)}
+.ed b{font-size:60px;font-weight:900;letter-spacing:-.05em;line-height:1}
+.ed p{font-size:14px;opacity:.75}.ed strong{display:block;font-size:17px;opacity:1}
+.cl{border:1px solid var(--line);border-radius:20px;padding:10px 26px}
+.ce{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:14px 0;border-top:1px solid var(--line);font-weight:700}
+.ce:first-child{border:0}.ce small{font-weight:400;color:var(--soft);font-size:14px}
+.ce time{font-family:"IBM Plex Mono";font-size:12px;color:var(--soft);text-align:right;font-weight:400}.ce a{color:var(--aut)}
+.contact{margin:110px 0 0;background:var(--ink);color:#fff}
+.contact .w{display:grid;grid-template-columns:1fr 1fr;gap:60px;padding-top:90px;padding-bottom:90px}
+.contact h2{font-size:clamp(40px,5.4vw,76px);font-weight:900;letter-spacing:-.05em;line-height:.95}
+.contact h2 .f{color:#5fd39d}.contact h2 .a{color:#7d9bff}
+.contact p{color:#a6a9b1;margin:18px 0 26px}
+.ln{display:flex;flex-wrap:wrap;gap:8px}
+.ln a{border:1px solid #34363c;border-radius:999px;padding:10px 18px;font-size:14px}.ln a:hover{background:#fff;color:var(--ink)}
+.ph{font-family:"IBM Plex Mono";font-size:20px;display:block;margin-bottom:20px}
+form label{display:block;font-family:"IBM Plex Mono";font-size:12px;color:#a6a9b1;margin-bottom:14px}
+form input,form select,form textarea{display:block;width:100%;margin-top:6px;background:#1b1c20;border:1px solid #2e3036;border-radius:12px;color:#fff;font:16px Archivo;padding:13px 14px;outline:none}
+form input:focus,form textarea:focus{border-color:#7d9bff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form button{background:#fff;color:var(--ink);border:0;padding:14px 26px;border-radius:999px;font:700 15px Archivo;cursor:pointer}
+footer{background:var(--ink);color:#6f737c;font-size:13px;border-top:1px solid #26282d;padding:22px 0}
+footer .w{display:flex;justify-content:space-between}
+@media(max-width:900px){
+ nav{display:none}.w{padding:0 18px}
+ .hero{height:auto;padding:30px 0 0}.half{width:50%}.side{position:relative;top:auto;left:auto!important;right:auto!important;width:auto;padding:0 18px}
+ .side.r{text-align:left;margin-top:8px}.side p{font-size:15px}
+ .photo{position:relative;left:auto;transform:none;margin:24px auto 0;width:300px;height:360px}
+ .chip,.ledger,.nodes{display:none}
+ .intro,.cols,.g2,.contact .w{grid-template-columns:1fr;gap:24px}.intro{padding:56px 0}
+ .stats{grid-template-columns:1fr 1fr}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}
+ .track:before{left:7px}.tj{width:auto;margin-left:30px!important}.tj.f:after,.tj.a:after{left:-31px;right:auto}
+ .col{padding:20px}.sec{padding-top:70px}footer .w{flex-direction:column;gap:6px}
+}
+</style></head><body><div id="app"></div>
+<script src="../data.js"></script>
+<script>
+const fin=[3],aut=[0,1,2,4,5];
+const ledger=["INV-2041   12,480.00  ✓","RECON  Mar  matched  ✓","PAYROLL  48 staff  100%","AUDIT  Q1  passed  ✓","BANK  closing  balanced","INV-2042    3,215.50  ✓","TREASURY  cash-flow  ok","PAYROLL  on time  ✓","INV-2043    9,900.00  ✓","RECON  Apr  matched  ✓","AUDIT  Q2  passed  ✓","PAYROLL  48 staff  100%"];
+const sv=s=>`<div class="sv"><h3>${s.t}${s.top?'<span class="top">Most requested</span>':""}</h3><span class="t">${s.tags.join(" · ")}</span><p>${s.d}</p></div>`;
+const isFin=j=>/Finance|Treasury|Compliance/.test(j.r);
+app.innerHTML=`
+<header class="nav"><div class="w"><a class="logo" href="#"><i>TC</i>Tanmoy</a><nav>${D.nav.map(n=>`<a href="#">${n.toLowerCase()}</a>`).join("")}</nav><a class="hire" href="#">Hire me</a></div></header>
+<section class="hero"><div class="half l"><div class="ledger">${ledger.join("<br>")}</div></div><div class="half r"><div class="nodes"></div></div>
+<div class="side l"><h1>numbers</h1><p>Finance side: payroll, audits and reconciliation, done with 100% accuracy.</p></div>
+<div class="side r"><h1><span class="mono">&lt;</span>systems<span class="mono">/&gt;</span></h1><p>Automation side: CRMs, workflows and calling systems that run on their own.</p></div>
+<div class="photo"><div class="pl"></div><div class="pr"></div></div>
+<div class="chip c1"><b style="color:var(--fin)">100%</b> payroll reconciled</div>
+<div class="chip c2"><i class="dot"></i>New lead → <b>Booked</b></div>
+<div class="chip c3"><i class="dot"></i>SMS sent in <b>4s</b></div></section>
+<div class="w"><section class="intro"><h2>I'm Tanmoy. I speak both <span class="f">numbers</span> and <span class="a">systems</span>.</h2>
+<div><p>${D.intro}</p><p style="margin-top:12px">${D.about}</p><div class="btns"><a class="btn" href="#">Start a project</a><a class="btn o" href="#">Download CV</a></div></div></section>
+<div class="stats">${D.stats.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("")}</div>
+<section class="sec"><div class="lab">what I do</div><h2>One person, two skill sets</h2>
+<div class="cols"><div class="col a"><div class="hd"><b>Automation side</b><span>5 services</span></div>${aut.map(i=>sv(D.services[i])).join("")}</div>
+<div class="col f"><div class="hd"><b>Finance side</b><span>1 service · 4+ years</span></div>${fin.map(i=>sv(D.services[i])).join("")}
+<div class="sv"><h3>Why it matters</h3><p>A workflow is only useful if the numbers behind it are right. Every automation I build is checked like a ledger.</p></div>
+<div class="sv"><h3>Proof</h3><span class="t">HomePay LLC</span><p>Payroll for an entire remote workforce, 100% accurate, with legal signing authority.</p></div></div></div>
+<div class="tools">${D.tools.map(t=>`<span>${t}</span>`).join("")}</div></section>
+<section class="sec"><div class="lab">experience</div><h2>Two tracks, one career</h2><div class="legend"><span>Finance</span><span>Automation & growth</span></div>
+<div class="track">${D.jobs.map(j=>{const f=isFin(j);return `<div class="tj ${f?"f":"a"}"><div class="tg"><b>${f?"FINANCE":"AUTOMATION & GROWTH"}</b><span>${j.p}${j.cur?" · current":""}</span></div><h3>${j.r}</h3><div class="c"><a href="${j.url}">${j.c}</a> · ${j.loc}</div><p>${j.d}</p><div class="k"><b>${j.k[0]}</b><span>${j.k[1]}</span></div></div>`}).join("")}</div></section>
+<section class="sec"><div class="lab">education + certificates</div><h2>Always learning</h2>
+<div class="g2"><div>${D.edu.map(e=>`<div class="ed"><b>${e.a}</b><p><strong>${e.f}</strong>Major: ${e.m} · ${e.s} · ${e.y}</p></div>`).join("")}</div>
+<div class="cl">${D.certs.map(c=>`<div class="ce">${c.t}<time>${c.d}</time><small>${c.o}</small>${c.url?`<time><a href="${c.url}">credential ↗</a></time>`:""}</div>`).join("")}</div></div></section></div>
+<section class="contact"><div class="w"><div><h2>Need a system that runs <span class="a">itself</span> and <span class="f">adds up</span>?</h2><p>Tell me about your business and the tasks that take up your time. I'll show you what can be automated.</p>
+<a class="ph" href="${D.tel}">${D.phone}</a><div class="ln">${D.links.map(l=>`<a href="${l[1]}">${l[0]}</a>`).join("")}</div></div>${form()}</div></section>
+<footer><div class="w"><span>© ${D.name} · Business Automation · Finance Compliance</span><span>EN / বাং</span></div></footer>`;
+</script></body></html>
